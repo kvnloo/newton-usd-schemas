@@ -129,6 +129,15 @@ class TestValidatorMetadata(ValidatorTestCase):
         self.assertEqual(list(metadata.GetSchemaTypes()), ["NewtonPhysicsKaminoSccSceneAPI"])
         self.assertFalse(metadata.isTimeDependent)
 
+    def test_mpm_material(self):
+        """Register metadata for the MPM material requirements."""
+        metadata = self.metadata(validators.MPM_MATERIAL_VALIDATOR)
+        self.assertEqual(metadata.name, "newton_usd_schemas.validators:MPMMaterialValidator")
+        self.assertTrue(metadata.doc)
+        self.assertEqual(sorted(metadata.GetKeywords()), ["NewtonMPM", "NewtonMPMMaterialAPI", "NewtonPointsDeformableSimAPI", "NewtonValidators"])
+        self.assertEqual(sorted(metadata.GetSchemaTypes()), ["NewtonPhysicsMPMMaterialAPI", "NewtonPhysicsPointsDeformableSimAPI"])
+        self.assertFalse(metadata.isTimeDependent)
+
     def test_api_schema_applicability(self):
         metadata = self.metadata(validators.API_SCHEMA_APPLICABILITY_VALIDATOR)
         self.assertEqual(metadata.name, "newton_usd_schemas.validators:APISchemaApplicabilityValidator")
@@ -183,6 +192,7 @@ class TestValidatorKeywords(ValidatorTestCase):
                 validators.COLLISION_PIPELINE_VALIDATOR,
                 validators.KAMINO_SCC_SOLVER_VALIDATOR,
                 validators.MIMIC_JOINT_VALIDATOR,
+                validators.MPM_MATERIAL_VALIDATOR,
                 validators.RENAMED_API_SCHEMAS_VALIDATOR,
                 validators.RENAMED_ATTRIBUTES_VALIDATOR,
                 validators.SDF_MAX_RESOLUTION_VALIDATOR,

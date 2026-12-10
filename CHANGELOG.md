@@ -2,6 +2,7 @@
 
 ## Features
 
+- Added a validator of the requirements of `NewtonMPMMaterialAPI`: a non-zero `newton:mpm:elasticDamping` requires a finite positive `newton:mpm:youngsModulus`, or `-inf` to select the engine default, and a material bound with the `physics` purpose to `NewtonPointsDeformableSimAPI` Points must apply `NewtonMPMMaterialAPI`, `PhysicsMaterialAPI` or `PhysicsVolumeDeformableMaterialAPI`
 - Added the `validation` extra, which makes the validators available as `usd-validate` rules, including their fixes, with every OpenUSD version the schemas support
   - See [Validation](https://github.com/newton-physics/newton-usd-schemas/blob/main/docs/validation.md) for details
 - Added `NewtonActuatorMotorBaseAPI`, the base of all actuator motors, which turn the duty of the control law into the effort of a motor; at most one motor may be applied to an actuator

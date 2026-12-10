@@ -29,11 +29,13 @@ from ._migration import (
     check_renamed_api_schemas,
     check_renamed_attributes,
 )
+from ._mpm import MPM_MATERIAL_VALIDATOR, check_mpm_material
 from ._registration import native_prim_task
 
 __all__ = [
     "CollisionPipelineChecker",
     "KaminoSccSolverChecker",
+    "MPMMaterialChecker",
     "MimicJointChecker",
     "Plugin",
     "RenamedAPISchemasChecker",
@@ -84,6 +86,16 @@ class KaminoSccSolverChecker(UsdValidatorAdapter):
         return KAMINO_SCC_SOLVER_VALIDATOR
 
 
+class MPMMaterialChecker(UsdValidatorAdapter):
+    """A non-zero `newton:mpm:elasticDamping` requires a finite positive Young's modulus, and points need a physics material."""
+
+    task = staticmethod(native_prim_task(check_mpm_material))
+
+    @classmethod
+    def validator_name(cls) -> str:
+        return MPM_MATERIAL_VALIDATOR
+
+
 class RenamedAttributesChecker(UsdValidatorAdapter):
     """Renamed attributes should be authored with their new names."""
 
@@ -114,6 +126,7 @@ class Plugin:
         ("NewtonCollision", CollisionPipelineChecker),
         ("NewtonJoints", MimicJointChecker),
         ("NewtonKamino", KaminoSccSolverChecker),
+        ("NewtonMPM", MPMMaterialChecker),
         ("NewtonMigration", RenamedAttributesChecker),
         ("NewtonMigration", RenamedAPISchemasChecker),
     )

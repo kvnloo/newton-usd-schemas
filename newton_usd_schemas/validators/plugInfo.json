@@ -40,6 +40,11 @@
                         "keywords": ["NewtonJoints", "NewtonMimicAPI"],
                         "schemaTypes": ["NewtonPhysicsMimicAPI"]
                     },
+                    "MPMMaterialValidator": {
+                        "doc": "With NewtonMPMMaterialAPI, a non-zero newton:mpm:elasticDamping requires newton:mpm:youngsModulus to be finite and positive, or -inf to select the engine default. A material bound with the physics purpose to NewtonPointsDeformableSimAPI Points must apply NewtonMPMMaterialAPI, PhysicsMaterialAPI or PhysicsVolumeDeformableMaterialAPI.",
+                        "keywords": ["NewtonMPM", "NewtonMPMMaterialAPI", "NewtonPointsDeformableSimAPI"],
+                        "schemaTypes": ["NewtonPhysicsMPMMaterialAPI", "NewtonPhysicsPointsDeformableSimAPI"]
+                    },
                     "RenamedAttributesValidator": {
                         "doc": "Renamed attributes should be authored with their new names. The fixer moves values from the old names to the new ones.",
                         "keywords": ["NewtonMigration", "NewtonPointsDeformableSimAPI", "NewtonPDControlAPI", "NewtonPIDControlAPI"],

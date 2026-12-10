@@ -1815,7 +1815,11 @@ class NewtonMPMMaterialAPI "NewtonMPMMaterialAPI" (
     doc = """Provides constitutive parameters for an implicit MPM solver.
 
     Applying this schema also applies `PhysicsMaterialAPI`. It does not apply
-    `NewtonMaterialAPI`, which describes surface-contact response."""
+    `NewtonMaterialAPI`, which describes surface-contact response.
+
+    A material bound with the `physics` purpose to `NewtonPointsDeformableSimAPI`
+    Points must apply `NewtonMPMMaterialAPI`, `PhysicsMaterialAPI` or
+    `PhysicsVolumeDeformableMaterialAPI`."""
 )
 {
     float newton:mpm:youngsModulus = -inf (
@@ -1849,6 +1853,9 @@ class NewtonMPMMaterialAPI "NewtonMPMMaterialAPI" (
 
     float newton:mpm:elasticDamping = 0 (
         doc = """Absolute elastic damping coefficient.
+
+        A non-zero value requires `newton:mpm:youngsModulus` to be finite and
+        positive, or `-inf` to select the engine's default.
 
         Range: [0, inf)
         Units: force * time / (distance * distance)"""
