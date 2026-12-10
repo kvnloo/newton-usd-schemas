@@ -129,6 +129,15 @@ class TestValidatorMetadata(ValidatorTestCase):
         self.assertEqual(list(metadata.GetSchemaTypes()), ["NewtonPhysicsKaminoSccSceneAPI"])
         self.assertFalse(metadata.isTimeDependent)
 
+    def test_mpm_rheology_solvers(self):
+        """Register metadata for the rheology solver sequence requirement."""
+        metadata = self.metadata(validators.MPM_RHEOLOGY_SOLVERS_VALIDATOR)
+        self.assertEqual(metadata.name, "newton_usd_schemas.validators:MPMRheologySolversValidator")
+        self.assertTrue(metadata.doc)
+        self.assertEqual(sorted(metadata.GetKeywords()), ["NewtonMPM", "NewtonMPMSceneAPI", "NewtonValidators"])
+        self.assertEqual(list(metadata.GetSchemaTypes()), ["NewtonPhysicsMPMSceneAPI"])
+        self.assertFalse(metadata.isTimeDependent)
+
     def test_api_schema_applicability(self):
         metadata = self.metadata(validators.API_SCHEMA_APPLICABILITY_VALIDATOR)
         self.assertEqual(metadata.name, "newton_usd_schemas.validators:APISchemaApplicabilityValidator")
@@ -183,6 +192,7 @@ class TestValidatorKeywords(ValidatorTestCase):
                 validators.COLLISION_PIPELINE_VALIDATOR,
                 validators.KAMINO_SCC_SOLVER_VALIDATOR,
                 validators.MIMIC_JOINT_VALIDATOR,
+                validators.MPM_RHEOLOGY_SOLVERS_VALIDATOR,
                 validators.RENAMED_API_SCHEMAS_VALIDATOR,
                 validators.RENAMED_ATTRIBUTES_VALIDATOR,
                 validators.SDF_MAX_RESOLUTION_VALIDATOR,
@@ -233,6 +243,14 @@ class TestValidatorKeywords(ValidatorTestCase):
     def test_newton_kamino_scc_scene_api(self):
         """Select the SCC validator through its schema keyword."""
         self.assertEqual(self.names("NewtonKaminoSccSceneAPI"), [validators.KAMINO_SCC_SOLVER_VALIDATOR])
+
+    def test_newton_mpm(self):
+        """Select the rheology solvers validator through the MPM topic keyword."""
+        self.assertEqual(self.names("NewtonMPM"), [validators.MPM_RHEOLOGY_SOLVERS_VALIDATOR])
+
+    def test_newton_mpm_scene_api(self):
+        """Select the rheology solvers validator through its schema keyword."""
+        self.assertEqual(self.names("NewtonMPMSceneAPI"), [validators.MPM_RHEOLOGY_SOLVERS_VALIDATOR])
 
     def test_newton_migration(self):
         self.assertEqual(self.names("NewtonMigration"), sorted([validators.RENAMED_API_SCHEMAS_VALIDATOR, validators.RENAMED_ATTRIBUTES_VALIDATOR]))

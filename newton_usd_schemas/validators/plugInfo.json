@@ -35,6 +35,11 @@
                         "keywords": ["NewtonKamino", "NewtonKaminoSccSceneAPI"],
                         "schemaTypes": ["NewtonPhysicsKaminoSccSceneAPI"]
                     },
+                    "MPMRheologySolversValidator": {
+                        "doc": "With NewtonMPMSceneAPI, newton:mpm:rheologySolvers must not be authored as an empty array, as at least one solver must be provided.",
+                        "keywords": ["NewtonMPM", "NewtonMPMSceneAPI"],
+                        "schemaTypes": ["NewtonPhysicsMPMSceneAPI"]
+                    },
                     "MimicJointValidator": {
                         "doc": "newton:mimicJoint must target exactly one other joint, of the same joint type as the follower. NewtonMimicAPI should only be applied to a single-DOF joint, as its behavior on other joints is undefined.",
                         "keywords": ["NewtonJoints", "NewtonMimicAPI"],

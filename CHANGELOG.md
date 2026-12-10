@@ -1,3 +1,9 @@
+# Unreleased
+
+## Features
+
+- Added a validator that reports an authored empty `newton:mpm:rheologySolvers` array on `NewtonMPMSceneAPI`, as at least one solver must be provided
+
 # 0.9.0
 
 ## Features

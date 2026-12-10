@@ -20,6 +20,7 @@ if HAS_USD_VALIDATE:
         CollisionPipelineChecker,
         KaminoSccSolverChecker,
         MimicJointChecker,
+        MPMRheologySolversChecker,
         Plugin,
         RenamedAPISchemasChecker,
         RenamedAttributesChecker,
@@ -38,6 +39,7 @@ if HAS_USD_VALIDATE:
         "NewtonCollision": [SdfMaxResolutionChecker, CollisionPipelineChecker],
         "NewtonJoints": [MimicJointChecker],
         "NewtonKamino": [KaminoSccSolverChecker],
+        "NewtonMPM": [MPMRheologySolversChecker],
         "NewtonMigration": [RenamedAttributesChecker, RenamedAPISchemasChecker],
     }
 

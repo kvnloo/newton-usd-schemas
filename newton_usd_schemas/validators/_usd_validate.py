@@ -29,11 +29,13 @@ from ._migration import (
     check_renamed_api_schemas,
     check_renamed_attributes,
 )
+from ._mpm import MPM_RHEOLOGY_SOLVERS_VALIDATOR, check_mpm_rheology_solvers
 from ._registration import native_prim_task
 
 __all__ = [
     "CollisionPipelineChecker",
     "KaminoSccSolverChecker",
+    "MPMRheologySolversChecker",
     "MimicJointChecker",
     "Plugin",
     "RenamedAPISchemasChecker",
@@ -84,6 +86,16 @@ class KaminoSccSolverChecker(UsdValidatorAdapter):
         return KAMINO_SCC_SOLVER_VALIDATOR
 
 
+class MPMRheologySolversChecker(UsdValidatorAdapter):
+    """With `NewtonMPMSceneAPI`, `newton:mpm:rheologySolvers` must not be authored as an empty array."""
+
+    task = staticmethod(native_prim_task(check_mpm_rheology_solvers))
+
+    @classmethod
+    def validator_name(cls) -> str:
+        return MPM_RHEOLOGY_SOLVERS_VALIDATOR
+
+
 class RenamedAttributesChecker(UsdValidatorAdapter):
     """Renamed attributes should be authored with their new names."""
 
@@ -114,6 +126,7 @@ class Plugin:
         ("NewtonCollision", CollisionPipelineChecker),
         ("NewtonJoints", MimicJointChecker),
         ("NewtonKamino", KaminoSccSolverChecker),
+        ("NewtonMPM", MPMRheologySolversChecker),
         ("NewtonMigration", RenamedAttributesChecker),
         ("NewtonMigration", RenamedAPISchemasChecker),
     )
