@@ -1565,6 +1565,10 @@ class NewtonSDFCollisionAPI "NewtonSDFCollisionAPI" (
     Hydroelastic contact is opt-in via `newton:hydroelasticEnabled`, and uses
     the same SDF representation.
 
+    The SDF is an independent collision representation, so do not apply
+    `NewtonMeshCollisionAPI` to the same prim; Newton ignores it. Leave
+    `physics:approximation` at `none`, since Newton ignores any other value.
+
     By applying this schema, the prim also inherits the `NewtonCollisionAPI`
     and `PhysicsCollisionAPI` schemas."""
 )

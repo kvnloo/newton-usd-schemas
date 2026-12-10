@@ -48,6 +48,42 @@ SDF_MAX_RESOLUTION_FIXERS = [
 register_prim_validator("SdfMaxResolutionValidator", native_prim_task(check_sdf_max_resolution), native_fixers(SDF_MAX_RESOLUTION_FIXERS))
 
 
+SDF_COLLISION_CONFLICTS_VALIDATOR = validator_name("SdfCollisionConflictsValidator")
+SDF_COLLISION_WITH_MESH_COLLISION_ERROR = "SdfCollisionWithMeshCollision"
+SDF_COLLISION_APPROXIMATION_ERROR = "SdfCollisionApproximationIgnored"
+
+
+def check_sdf_collision_conflicts(prim: Usd.Prim, time_range: TimeRange) -> list[Finding]:
+    if not prim.HasAPI("NewtonSDFCollisionAPI"):
+        return []
+    findings = []
+    if prim.HasAPI("NewtonMeshCollisionAPI"):
+        findings.append(
+            Finding(
+                SDF_COLLISION_WITH_MESH_COLLISION_ERROR,
+                prim,
+                f"NewtonSDFCollisionAPI and NewtonMeshCollisionAPI are both applied to <{prim.GetPath()}>. They are independent collision "
+                "representations, and Newton uses the SDF configuration and ignores the mesh collision one.",
+            )
+        )
+    attr = prim.GetAttribute("physics:approximation")
+    value = attr.Get()
+    # A blocked or unauthored approximation is "none"
+    if value not in (None, "none"):
+        findings.append(
+            Finding(
+                SDF_COLLISION_APPROXIMATION_ERROR,
+                attr,
+                f'physics:approximation on <{prim.GetPath()}> is "{value}", but must be "none" with NewtonSDFCollisionAPI. '
+                "Newton ignores it, since it builds the SDF from the Gprim surface.",
+            )
+        )
+    return findings
+
+
+register_prim_validator("SdfCollisionConflictsValidator", native_prim_task(check_sdf_collision_conflicts))
+
+
 COLLISION_PIPELINE_VALIDATOR = validator_name("CollisionPipelineValidator")
 COLLISION_PIPELINE_CAPACITY_ERROR = "CollisionPipelineCapacityZero"
 COLLISION_PIPELINE_CONTACT_REPORT_ERROR = "CollisionPipelineContactReportWithoutMatching"

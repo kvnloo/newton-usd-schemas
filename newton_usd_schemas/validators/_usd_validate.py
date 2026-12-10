@@ -14,9 +14,11 @@ from usd_validate import BaseRuleChecker, UsdValidatorAdapter, register_rule, un
 from ._collision import (
     COLLISION_PIPELINE_FIXERS,
     COLLISION_PIPELINE_VALIDATOR,
+    SDF_COLLISION_CONFLICTS_VALIDATOR,
     SDF_MAX_RESOLUTION_FIXERS,
     SDF_MAX_RESOLUTION_VALIDATOR,
     check_collision_pipeline,
+    check_sdf_collision_conflicts,
     check_sdf_max_resolution,
 )
 from ._joints import MIMIC_JOINT_VALIDATOR, check_mimic_joint
@@ -38,6 +40,7 @@ __all__ = [
     "Plugin",
     "RenamedAPISchemasChecker",
     "RenamedAttributesChecker",
+    "SdfCollisionConflictsChecker",
     "SdfMaxResolutionChecker",
 ]
 
@@ -51,6 +54,16 @@ class SdfMaxResolutionChecker(UsdValidatorAdapter):
     @classmethod
     def validator_name(cls) -> str:
         return SDF_MAX_RESOLUTION_VALIDATOR
+
+
+class SdfCollisionConflictsChecker(UsdValidatorAdapter):
+    """`NewtonSDFCollisionAPI` must not be combined with `NewtonMeshCollisionAPI` or a `physics:approximation` other than none."""
+
+    task = staticmethod(native_prim_task(check_sdf_collision_conflicts))
+
+    @classmethod
+    def validator_name(cls) -> str:
+        return SDF_COLLISION_CONFLICTS_VALIDATOR
 
 
 class CollisionPipelineChecker(UsdValidatorAdapter):
@@ -111,6 +124,7 @@ class Plugin:
 
     rules: tuple[tuple[str, type[BaseRuleChecker]], ...] = (
         ("NewtonCollision", SdfMaxResolutionChecker),
+        ("NewtonCollision", SdfCollisionConflictsChecker),
         ("NewtonCollision", CollisionPipelineChecker),
         ("NewtonJoints", MimicJointChecker),
         ("NewtonKamino", KaminoSccSolverChecker),

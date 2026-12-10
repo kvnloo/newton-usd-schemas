@@ -1,3 +1,9 @@
+# Unreleased
+
+## Features
+
+- Added a validator that reports `NewtonSDFCollisionAPI` settings that Newton ignores: `NewtonMeshCollisionAPI` applied to the same prim, and a `physics:approximation` other than `none`
+
 # 0.9.0
 
 ## Features

@@ -185,13 +185,17 @@ class TestValidatorKeywords(ValidatorTestCase):
                 validators.MIMIC_JOINT_VALIDATOR,
                 validators.RENAMED_API_SCHEMAS_VALIDATOR,
                 validators.RENAMED_ATTRIBUTES_VALIDATOR,
+                validators.SDF_COLLISION_CONFLICTS_VALIDATOR,
                 validators.SDF_MAX_RESOLUTION_VALIDATOR,
             ]
         )
         self.assertEqual(self.names("NewtonValidators"), expected)
 
     def test_newton_collision(self):
-        self.assertEqual(self.names("NewtonCollision"), sorted([validators.COLLISION_PIPELINE_VALIDATOR, validators.SDF_MAX_RESOLUTION_VALIDATOR]))
+        self.assertEqual(
+            self.names("NewtonCollision"),
+            sorted([validators.COLLISION_PIPELINE_VALIDATOR, validators.SDF_COLLISION_CONFLICTS_VALIDATOR, validators.SDF_MAX_RESOLUTION_VALIDATOR]),
+        )
 
     def test_newton_collision_pipeline_api(self):
         """Select the collision pipeline validator through its schema keyword."""
@@ -221,7 +225,9 @@ class TestValidatorKeywords(ValidatorTestCase):
         self.assertEqual(self.names("SchemaMetadata"), expected)
 
     def test_newton_sdf_collision_api(self):
-        self.assertEqual(self.names("NewtonSDFCollisionAPI"), [validators.SDF_MAX_RESOLUTION_VALIDATOR])
+        self.assertEqual(
+            self.names("NewtonSDFCollisionAPI"), sorted([validators.SDF_COLLISION_CONFLICTS_VALIDATOR, validators.SDF_MAX_RESOLUTION_VALIDATOR])
+        )
 
     def test_newton_mimic_api(self):
         self.assertEqual(self.names("NewtonMimicAPI"), [validators.MIMIC_JOINT_VALIDATOR])
